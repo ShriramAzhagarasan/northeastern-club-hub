@@ -1,4 +1,4 @@
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 import { brand } from "../theme";
 
 interface WordmarkProps {
@@ -6,46 +6,63 @@ interface WordmarkProps {
   tone?: "light" | "dark"; // light = white text for black backgrounds
 }
 
-// Hub mark: a red tile with connected nodes, plus a two-weight wordmark.
+// Logo: a red "CH" monogram tile in jersey-style condensed lettering, beside a two-line lockup.
+// The tile is also the favicon (public/favicon-*.png).
+const LogoTile = ({ size = 38 }: { size?: number }) => (
+  <Box
+    aria-hidden
+    sx={{
+      width: size,
+      height: size,
+      flexShrink: 0,
+      bgcolor: brand.red,
+      color: brand.white,
+      display: "flex",
+      alignItems: "flex-end",
+      pl: `${size * 0.13}px`,
+      pb: `${size * 0.08}px`,
+      fontWeight: 900,
+      fontStretch: "62%",
+      fontSize: `${size * 0.74}px`,
+      lineHeight: 0.8,
+      letterSpacing: "-0.01em",
+      userSelect: "none",
+    }}
+  >
+    CH
+  </Box>
+);
+
 const Wordmark = ({ onClick, tone = "light" }: WordmarkProps) => {
   const color = tone === "light" ? brand.white : brand.black;
   return (
     <Box
       component={onClick ? "button" : "div"}
       onClick={onClick}
-      aria-label={onClick ? "Northeastern Club Hub home" : undefined}
+      aria-label={onClick ? "Northeastern Club Hub home" : "Northeastern Club Hub"}
       sx={{
         display: "inline-flex",
         alignItems: "center",
-        gap: 1.25,
+        gap: 1.5,
         p: 0,
         border: 0,
         background: "none",
         color,
         cursor: onClick ? "pointer" : "default",
         font: "inherit",
+        textAlign: "left",
         "&:focus-visible": { outline: `3px solid ${brand.red}`, outlineOffset: 4 },
       }}
     >
-      <Box component="svg" viewBox="0 0 64 64" aria-hidden sx={{ width: 34, height: 34, flexShrink: 0 }}>
-        <rect width="64" height="64" fill={brand.red} />
-        <path d="M14 16 L32 32 L50 16 M32 32 L32 52" stroke="#fff" strokeWidth="3.5" fill="none" />
-        <circle cx="32" cy="32" r="7" fill="#fff" />
-        <circle cx="14" cy="16" r="5" fill="#fff" />
-        <circle cx="50" cy="16" r="5" fill="#fff" />
-        <circle cx="32" cy="52" r="5" fill="#fff" />
-      </Box>
-      <Typography
-        component="span"
-        sx={{ fontSize: "1.125rem", lineHeight: 1, fontStretch: "80%", whiteSpace: "nowrap", color }}
-      >
-        <Box component="span" sx={{ fontWeight: 400 }}>
-          Northeastern{" "}
+      <LogoTile />
+      <Box component="span" aria-hidden sx={{ display: "flex", flexDirection: "column", lineHeight: 1, whiteSpace: "nowrap" }}>
+        <Box component="span" sx={{ fontSize: "0.72rem", fontWeight: 500, letterSpacing: "0.01em", opacity: 0.75, mb: "3px" }}>
+          Northeastern
         </Box>
-        <Box component="span" sx={{ fontWeight: 800 }}>
+        <Box component="span" sx={{ fontSize: "1.45rem", fontWeight: 850, fontStretch: "68%", letterSpacing: "-0.01em" }}>
           Club Hub
         </Box>
-      </Typography>
+      </Box>
     </Box>
   );
 };
