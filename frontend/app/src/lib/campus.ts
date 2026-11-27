@@ -62,7 +62,7 @@ export const categoryLabel = (value?: string) =>
 const pools: Record<string, string[]> = {
   academic: [library, isec, snellEngineering, bridge],
   cultural: [curryCenter, quad, westVillage, krentzman],
-  sports: [arena, parsonsField, hockeyGame],
+  sports: [arena, parsonsField, hockeyGame, boston], // four photos so a 3-column grid doesn't repeat row by row
   other: [boston, hero, curryCenter],
 };
 

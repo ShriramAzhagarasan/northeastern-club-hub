@@ -106,7 +106,7 @@ const L = {
 // Regular club meetings. `variants` rotate so repeat events aren't identical.
 const series = [
     {
-        every: 2, weekday: THU, time: [19, 0], season: "semester", category: "sports", location: L.curry,
+        every: 2, weekday: THU, time: [19, 0], season: "semester", category: "cultural", location: L.curry,
         name: "Chess Club Blitz Night",
         description: "Five-minute games, a rotating ladder and free pizza. Bring a board if you have one; we have plenty if you don't. All levels welcome, including people who only just learned how the knight moves.",
     },
@@ -313,11 +313,12 @@ export const ensureDemoUsers = async () => {
     return users;
 };
 
-const key = (e) => `${e.name}|${new Date(e.date).toISOString()}`;
+// Any change to a catalogue entry (name, time, place, category, text) replaces the stored event.
+const key = (e) => [e.name, new Date(e.date).toISOString(), e.location, e.category, e.description].join("|");
 
 export const syncDemoEvents = async (owner, now = new Date()) => {
     const wanted = generateDemoEvents(new Date(now - DAYS_BACK * DAY_MS), new Date(+now + DAYS_AHEAD * DAY_MS));
-    const existing = await Event.find({ isDemo: true }).select("name date");
+    const existing = await Event.find({ isDemo: true }).select("name date location category description");
 
     const wantedKeys = new Set(wanted.map(key));
     const haveKeys = new Set(existing.map(key));
